@@ -1,20 +1,25 @@
 # Axiom
-**Study planning and progress tracking** · PRIMEX Studio
 
-[Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site)
+**Study planning and progress tracking · PRIMEX Studio**
 
-Axiom brings exam deadlines, syllabus planning, focus sessions, and study history into a single workspace. It connects the work a student does each day with what remains before an exam.
+[Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) · [Workspace model](model.js) · [Tests](model.test.mjs)
 
-## Engineering overview
+Axiom connects exam deadlines to the work that remains. Use it to structure a syllabus, run focus sessions, and review study history. The workspace opens without signing in; sign in only if you want to sync it.
 
-- **Progress calculation.** Completion is derived from leaf-level syllabus items. A chapter with two subtopics, one complete, reports 50% without counting the chapter twice.
-- **Data integrity.** The workspace model validates dates, record identifiers, and references. The recovery path can clear broken references without discarding otherwise valid study records.
-- **Time tracking.** Calendar-day calculations drive countdowns and streaks; elapsed-time calculations support focus sessions and stopwatch mode.
+## Engineering decisions
 
-## Repository scope
+| Problem | Implementation |
+| :--- | :--- |
+| A progress percentage can double-count a chapter and its subtopics. | Completion is calculated from leaf-level items. If one of a chapter’s two subtopics is complete, the chapter shows 50%. |
+| Restored workspaces can contain missing references. | The model validates dates, identifiers, and record links. Where possible, recovery clears invalid references without discarding otherwise valid study records. |
+| Timers and exam deadlines use different measures of time. | Countdown and streak logic uses calendar days. Focus and stopwatch logic uses elapsed time. |
 
-This repository contains the JavaScript workspace model and its tests, not the hosted interface or sync service. To review the model locally with Node.js 24:
+## Run the tests
+
+Requires Node.js 24; there are no package dependencies. The suite includes 21 checks for progress, calendar boundaries, timer behavior, migration, and recovery.
 
 ```sh
 node --test model.test.mjs
 ```
+
+This repository contains the model and tests. The hosted interface and sync service are not included.
