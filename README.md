@@ -4,6 +4,8 @@
 
 [Open Axiom](https://axiom-primex-study.chowdhurysayan2026.chatgpt.site) · [Workspace model](model.js) · [Tests](model.test.mjs)
 
+[Web source v5 (.zip)](axiom-v5-source.zip) · [What’s included and how to run the checks](SOURCE-RELEASE.md)
+
 Axiom connects exam deadlines to the work that remains. Use it to structure a syllabus, run focus sessions, and review study history. The workspace opens without signing in; sign in only if you want to sync it.
 
 ## Engineering decisions
@@ -22,4 +24,4 @@ Requires Node.js 24; there are no package dependencies. The suite includes 21 ch
 node --test model.test.mjs
 ```
 
-This repository contains the model and tests. The hosted interface and sync service are not included.
+The small workspace model and its tests are browsable here. The v5 source ZIP separately includes the hosted interface and sync-route implementation, without hosting bindings, user data, or the separate Android project.

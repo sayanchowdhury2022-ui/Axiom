@@ -17,6 +17,14 @@ The archive contains no deployment credentials, Git history, or user records. Th
 
 48 model, workflow, first-task and service-worker assertions passed.
 
+## Reproduce the verification checks
+
+Extract the archive, open its `source/` directory, and use the development dependencies from its lockfile. Use Node.js 24 and the pnpm lockfile. The workflow suite needs the project's `jsdom` dependency. No live account or production credential is needed for these tests.
+
+```sh
+node --test tests/model.test.mjs tests/first-task.test.mjs tests/workflows.test.mjs tests/pwa.test.mjs
+```
+
 No production accounts, mobile devices, or separate hosted deployment were verified in this release check.
 
 **Archive SHA-256:** `43a7e30250c5f2ea9812054d97b5ed4f54ab06001d214656e3a1e6e066572bc9`
